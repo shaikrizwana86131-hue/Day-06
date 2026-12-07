@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131b">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Rock Paper Scissors home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>PLAYROOM</span>
+      </a>
+      <button class="reset-button" id="reset-button" type="button">
+        <span aria-hidden="true">↻</span> Reset score
+      </button>
+    </header>
+
+    <section class="intro" aria-labelledby="game-title">
+      <p class="eyebrow"><span class="live-dot"></span> QUICK MATCH</p>
+      <h1 id="game-title">Rock <span>Paper</span> Scissors</h1>
+      <p class="subtitle">A little luck. A little strategy. Let’s play.</p>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card">
+        <span class="score-label">YOU</span>
+        <span class="score-value" id="player-score" aria-live="polite">0</span>
+      </div>
+      <div class="score-divider" aria-hidden="true"><span>:</span></div>
+      <div class="score-card">
+        <span class="score-label">COMPUTER</span>
+        <span class="score-value" id="computer-score" aria-live="polite">0</span>
+      </div>
+    </section>
+
+    <section class="arena" aria-label="Round results">
+      <div class="player-side">
+        <span class="side-label">YOU</span>
+        <div class="hand-display" id="player-hand" aria-label="Your choice">✊</div>
+      </div>
+      <div class="round-status" aria-live="polite" aria-atomic="true">
+        <span class="versus">VS</span>
+        <p id="result-message">Choose your move</p>
+      </div>
+      <div class="player-side">
+        <span class="side-label">COMPUTER</span>
+        <div class="hand-display computer-hand" id="computer-hand" aria-label="Computer choice">✊</div>
+      </div>
+    </section>
+
+    <section class="camera-panel" aria-labelledby="camera-title">
+      <div class="camera-heading">
+        <div>
+          <p class="camera-kicker">HANDS-FREE MODE</p>
+          <h2 id="camera-title">Play with your camera</h2>
+        </div>
+        <span class="camera-badge"><span></span> ON DEVICE</span>
+      </div>
+      <p class="camera-description">Show ✊ rock, ✋ paper, or ✌️ scissors. Hold your move to play.</p>
+      <div class="camera-feed" id="camera-feed">
+        <video id="camera-video" autoplay muted playsinline aria-label="Live camera preview"></video>
+        <div class="camera-placeholder" id="camera-placeholder">
+          <span class="camera-placeholder-icon" aria-hidden="true">◎</span>
+          <span>Your camera preview will appear here</span>
+        </div>
+        <span class="camera-live-label" id="camera-live-label" hidden><span></span> LIVE</span>
+      </div>
+      <div class="camera-controls">
+        <p class="camera-status" id="camera-status" aria-live="polite">Start your camera to play with hand gestures.</p>
+        <div class="camera-actions">
+          <button class="camera-button" id="start-camera" type="button">Start camera</button>
+          <button class="camera-button camera-button-secondary" id="stop-camera" type="button" hidden>Stop camera</button>
+        </div>
+      </div>
+      <p class="camera-privacy">Your video stays on this device. Camera access works on localhost or HTTPS.</p>
+    </section>
+
+    <section class="choices" aria-label="Choose your move">
+      <p class="choice-prompt">MAKE YOUR MOVE</p>
+      <div class="choice-buttons">
+        <button class="choice-button" type="button" data-choice="rock" aria-label="Choose rock">
+          <span class="choice-emoji" aria-hidden="true">✊</span>
+          <span class="choice-name">Rock</span>
+        </button>
+        <button class="choice-button" type="button" data-choice="paper" aria-label="Choose paper">
+          <span class="choice-emoji" aria-hidden="true">✋</span>
+          <span class="choice-name">Paper</span>
+        </button>
+        <button class="choice-button" type="button" data-choice="scissors" aria-label="Choose scissors">
+          <span class="choice-emoji" aria-hidden="true">✌️</span>
+          <span class="choice-name">Scissors</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note">BEST OF LUCK <span aria-hidden="true">✦</span></footer>
+  </main>
+</body>
+</html>

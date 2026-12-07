@@ -1,0 +1,629 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #f4f3f8;
+  background: #11131b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --muted: #898b99;
+  --purple: #a78bfa;
+  --pink: #f08acb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(98, 70, 155, 0.16), transparent 43%),
+    radial-gradient(ellipse at 10% 100%, rgba(74, 54, 117, 0.11), transparent 32%),
+    #11131b;
+}
+
+button {
+  font: inherit;
+}
+
+.game {
+  width: min(100% - 40px, 760px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 0 22px;
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #dedce8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  color: var(--purple);
+  font-size: 20px;
+}
+
+.reset-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #30313d;
+  border-radius: 9px;
+  color: #b6b5c2;
+  background: #191b25;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.reset-button span {
+  color: var(--purple);
+  font-size: 17px;
+}
+
+.reset-button:hover {
+  border-color: #716095;
+  color: #fff;
+  background: #20212d;
+}
+
+.intro {
+  margin-top: clamp(42px, 8vh, 78px);
+  text-align: center;
+}
+
+.eyebrow,
+.choice-prompt {
+  color: #a8a5b7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 17px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9de3bb;
+  box-shadow: 0 0 10px rgba(157, 227, 187, 0.6);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(34px, 7vw, 55px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+h1 span {
+  color: var(--purple);
+}
+
+.subtitle {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 37px;
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 78px;
+}
+
+.score-label,
+.side-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.score-value {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.score-value.bump {
+  color: var(--purple);
+  transform: scale(1.25);
+}
+
+.score-divider {
+  align-self: flex-end;
+  padding-bottom: 5px;
+  color: #494a57;
+  font-size: 20px;
+}
+
+.arena {
+  width: min(100%, 590px);
+  min-height: 205px;
+  margin-top: 30px;
+  padding: 25px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr;
+  align-items: center;
+  border: 1px solid #292a36;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(29, 30, 42, 0.9), rgba(22, 23, 33, 0.75));
+  box-shadow: 0 16px 55px rgba(0, 0, 0, 0.18);
+}
+
+.player-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.hand-display {
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #393744;
+  border-radius: 24px;
+  background: #22232f;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 42px;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18));
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.computer-hand {
+  transform: scaleX(-1);
+}
+
+.round-status {
+  text-align: center;
+}
+
+.versus {
+  display: inline-block;
+  padding: 5px 9px;
+  border: 1px solid #393542;
+  border-radius: 6px;
+  color: #c1b2e5;
+  background: #272331;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.round-status p {
+  min-height: 20px;
+  margin: 12px 0 0;
+  color: #e7e4ee;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.arena.shake .hand-display {
+  animation: shake 650ms ease-in-out infinite;
+}
+
+.arena.result-win #player-hand {
+  border-color: rgba(157, 227, 187, 0.65);
+  box-shadow: 0 0 24px rgba(105, 220, 158, 0.13);
+}
+
+.arena.result-lose #computer-hand {
+  border-color: rgba(240, 138, 203, 0.65);
+  box-shadow: 0 0 24px rgba(240, 138, 203, 0.13);
+}
+
+.arena.result-draw .hand-display {
+  border-color: rgba(167, 139, 250, 0.65);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.13);
+}
+
+.hand-display.reveal {
+  animation: reveal 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.camera-panel {
+  width: min(100%, 590px);
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #292a36;
+  border-radius: 16px;
+  background: rgba(25, 26, 37, 0.78);
+}
+
+.camera-heading,
+.camera-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.camera-kicker {
+  margin: 0 0 5px;
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.camera-heading h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.camera-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border: 1px solid #333541;
+  border-radius: 20px;
+  color: #aeadba;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.camera-badge span,
+.camera-live-label span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9de3bb;
+}
+
+.camera-description {
+  margin: 9px 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.camera-feed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  min-height: 150px;
+  overflow: hidden;
+  border: 1px solid #333440;
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(116, 87, 169, 0.12), transparent 60%),
+    #14151e;
+}
+
+.camera-feed video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-feed video[hidden],
+.camera-live-label[hidden],
+.camera-placeholder[hidden],
+.camera-button[hidden] {
+  display: none;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #777987;
+  font-size: 10px;
+}
+
+.camera-placeholder-icon {
+  color: #a78bfa;
+  font-size: 31px;
+}
+
+.camera-live-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  color: #fff;
+  background: rgba(13, 14, 20, 0.65);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.camera-live-label span {
+  background: #f27b8d;
+  box-shadow: 0 0 7px rgba(242, 123, 141, 0.6);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.camera-controls {
+  margin-top: 13px;
+}
+
+.camera-status {
+  margin: 0;
+  color: #b7b4c3;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.camera-status.is-error {
+  color: #ff9aab;
+}
+
+.camera-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.camera-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #9a7dd4;
+  border-radius: 8px;
+  color: #17141f;
+  background: #b39ae7;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.camera-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #c4b0ef;
+}
+
+.camera-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.camera-button-secondary {
+  border-color: #484554;
+  color: #d3d0db;
+  background: #292833;
+}
+
+.camera-button-secondary:hover:not(:disabled) {
+  background: #373542;
+}
+
+.camera-privacy {
+  margin: 11px 0 0;
+  color: #777987;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.choices {
+  margin-top: 31px;
+  text-align: center;
+}
+
+.choice-prompt {
+  margin: 0 0 15px;
+  font-size: 9px;
+}
+
+.choice-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+}
+
+.choice-button {
+  width: 112px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #343542;
+  border-radius: 15px;
+  color: #eeedf4;
+  background: #1b1c27;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.choice-button:hover:not(:disabled),
+.choice-button:focus-visible {
+  transform: translateY(-5px);
+  border-color: #8d75c3;
+  background: #242330;
+  box-shadow: 0 9px 25px rgba(120, 92, 175, 0.16);
+  outline: none;
+}
+
+.choice-button:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.choice-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.choice-emoji {
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 30px;
+}
+
+.choice-name {
+  color: #b4b2c0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.footer-note {
+  margin-top: auto;
+  padding-top: 35px;
+  color: #656674;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.footer-note span {
+  padding-left: 4px;
+  color: #9a7dd4;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.45; box-shadow: 0 0 3px rgba(157, 227, 187, 0.3); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-7px) rotate(-8deg); }
+  75% { transform: translateY(-7px) rotate(8deg); }
+}
+
+@keyframes reveal {
+  0% { opacity: 0.35; transform: scale(0.78) rotate(-8deg); }
+  70% { transform: scale(1.12) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (max-width: 520px) {
+  .game {
+    width: min(100% - 28px, 420px);
+    padding-top: 20px;
+  }
+
+  .intro {
+    margin-top: 50px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .scoreboard {
+    margin-top: 30px;
+  }
+
+  .arena {
+    min-height: 180px;
+    margin-top: 26px;
+    padding: 18px 10px;
+  }
+
+  .hand-display {
+    width: 67px;
+    height: 67px;
+    border-radius: 19px;
+    font-size: 34px;
+  }
+
+  .round-status p {
+    font-size: 11px;
+  }
+
+  .camera-panel {
+    padding: 15px;
+  }
+
+  .camera-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .camera-actions {
+    width: 100%;
+  }
+
+  .camera-button {
+    flex: 1;
+  }
+
+  .camera-feed {
+    aspect-ratio: 4 / 3;
+  }
+
+  .choice-buttons {
+    gap: 9px;
+  }
+
+  .choice-button {
+    width: min(29vw, 105px);
+    height: 95px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
